@@ -1,0 +1,21 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: meal-fulfillment
+  title: meal-fulfillment
+  description: meal-fulfillment
+  annotations:
+    backstage.io/kubernetes-id: meal-fulfillment
+    contract-first-idp.github.io/scm-provider: github
+    contract-first-idp.github.io/scm-host: github.com
+    contract-first-idp.github.io/domain-org: contract-first-kafka
+    contract-first-idp.github.io/domain-repo: demo-domain
+    contract-first-idp.github.io/repository-name: catering-meal-fulfillment-service
+    contract-first-idp.github.io/implementation-profile: quarkus-camel-openapi
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/domain-maintainers
+  system: system:default/catering
+  consumesApis:
+    - api:default/meal-selection
